@@ -1,8 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using Andrei_Man_Lab2.Data;
+using Microsoft.AspNetCore.Identity;
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("Andrei_Man_Lab2Context") ?? throw new InvalidOperationException("Connection string 'Andrei_Man_Lab2Context' not found.");
 
 builder.Services.AddDbContext<Andrei_Man_Lab2Context>(options => options.UseSqlite(connectionString));
+builder.Services.AddDbContext<LibraryIdentityContext>(options => options.UseSqlite(connectionString));
+builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<LibraryIdentityContext>();
 
 // Add services to the container.
 builder.Services.AddRazorPages();

@@ -2,8 +2,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using Andrei_Man_Lab2.Models;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Andrei_Man_Lab2.Pages.BookPages;
+
+[Authorize(Roles = "Admin")]
 
 public class EditModel : BookCategoriesPageModel
 {
